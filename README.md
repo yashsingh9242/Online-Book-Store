@@ -63,16 +63,16 @@ cd server
 npm run seed
 ```
 
-### 5. Run Locally
+### 5. Run Locally (Frontend + Backend Together)
 
-**Backend:**
+From the root `BookNest/` folder, run both backend (`http://localhost:5000`) and frontend (`http://localhost:5173`) with a single command:
+
 ```bash
-cd server
 npm run dev
 ```
 
-**Frontend:**
-```bash
-cd client
-npm run dev
-```
+*(On Windows, you can also run `npm.cmd run dev` or double-click `start-booknest.bat`.)*
+
+To run them separately if needed:
+- **Backend:** `cd server && npm run dev`
+- **Frontend:** `cd client && npm run dev`

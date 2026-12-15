@@ -1,0 +1,13 @@
+{
+  "name": "booknest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BookNest – Full Stack MERN Library Management System & Online Bookstore",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "start": "node scripts/dev.js",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  }
+}

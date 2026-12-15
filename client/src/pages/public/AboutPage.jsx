@@ -3,58 +3,50 @@ import { BookOpen, Library, ShieldCheck, Users } from 'lucide-react';
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <p className="section-kicker">Our Story</p>
-      <h1 className="mt-2 font-serif text-4xl font-bold text-navy sm:text-5xl">
-        Where an Independent Bookstore Meets a Living Library
-      </h1>
-      <p className="mt-5 text-base leading-relaxed text-slate">
-        Founded as a neighborhood sanctuary for serious readers, BookNest brings together two enduring traditions under one roof: a carefully curated retail bookstore for volumes you wish to keep, and a quiet lending library for exploratory reading and study.
-      </p>
+    <div>
+      <section className="border-b border-beige bg-cream/65 py-14">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <p className="section-kicker">Our Story</p>
+          <h1 className="mt-2 font-serif text-4xl font-bold text-navy sm:text-5xl">
+            Where an Independent Bookstore Meets a Living Library
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate">
+            Founded as a neighborhood sanctuary for serious readers, BookNest brings together two enduring traditions under one roof: a curated retail bookstore for volumes you wish to keep, and a quiet lending library for exploratory study.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        <div className="card-surface p-6">
-          <BookOpen className="h-6 w-6 text-terracotta" />
-          <h2 className="mt-3 font-serif text-2xl font-bold text-navy">Curated Bookstore</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate">
-            Every retail title is stocked directly from verified publishers, with crisp ISBN records, transparent discounts, and archival packaging delivered to your doorstep.
-          </p>
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-6 sm:grid-cols-2">
+          {[
+            [BookOpen, 'Curated Bookstore', 'Every retail title is stocked directly from verified publishers, with crisp ISBN records, transparent discounts, and archival packaging delivered to your doorstep.'],
+            [Library, 'Dedicated Lending Shelf', 'Our physical library maintains a strictly separate circulating inventory. Members receive a digital library card, online borrow requests, renewals, and waitlist reservations.'],
+            [Users, 'Dedicated Librarians', 'Our reading room staff oversees book issuance, return inspections, reservation queues, and member assistance through an integrated circulation desk.'],
+            [ShieldCheck, 'Transparent Policies', 'Standard 14-day borrowing windows, automatic overdue notifications, and straightforward per-day fine tracking keep books circulating fairly for everyone.'],
+          ].map(([Icon, title, desc]) => (
+            <div key={title} className="card-surface p-7 transition-shadow hover:shadow-card">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-terracotta">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h2 className="mt-4 font-serif text-2xl font-bold text-navy">{title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate">{desc}</p>
+            </div>
+          ))}
         </div>
-        <div className="card-surface p-6">
-          <Library className="h-6 w-6 text-terracotta" />
-          <h2 className="mt-3 font-serif text-2xl font-bold text-navy">Dedicated Lending Shelf</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate">
-            Our physical library maintains a strictly separate circulating inventory. Members receive a digital library card, online borrow requests, renewals, and waitlist reservations.
-          </p>
-        </div>
-        <div className="card-surface p-6">
-          <Users className="h-6 w-6 text-terracotta" />
-          <h2 className="mt-3 font-serif text-2xl font-bold text-navy">Dedicated Librarians</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate">
-            Our reading room staff oversees book issuance, return inspections, reservation queues, and member assistance through an integrated circulation desk.
-          </p>
-        </div>
-        <div className="card-surface p-6">
-          <ShieldCheck className="h-6 w-6 text-terracotta" />
-          <h2 className="mt-3 font-serif text-2xl font-bold text-navy">Transparent Policies</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate">
-            Standard 14-day borrowing windows, automatic overdue notifications, and straightforward per-day fine tracking keep books circulating fairly for everyone.
-          </p>
-        </div>
-      </div>
 
-      <div className="mt-12 rounded-xl border border-beige bg-cream p-8 text-center">
-        <h3 className="font-serif text-2xl font-bold text-navy">Ready to start reading?</h3>
-        <p className="mt-2 text-sm text-slate">
-          Browse our bookstore catalog or activate your library membership in seconds.
-        </p>
-        <div className="mt-5 flex justify-center gap-3">
-          <Link to="/books" className="btn-primary">
-            Explore Catalog
-          </Link>
-          <Link to="/contact" className="btn-outline">
-            Visit &amp; Contact
-          </Link>
+        <div className="mt-12 rounded-3xl border border-gold/30 bg-navy p-10 text-center text-ivory shadow-elevated">
+          <h3 className="font-serif text-3xl font-bold text-ivory">Ready to start reading?</h3>
+          <p className="mt-2 text-sm text-ivory/75">
+            Browse our bookstore catalog or activate your library membership in seconds.
+          </p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link to="/books" className="rounded-xl bg-gold px-6 py-3 text-sm font-bold text-navy-dark hover:bg-ivory">
+              Explore Catalog
+            </Link>
+            <Link to="/contact" className="rounded-xl border border-ivory/25 px-6 py-3 text-sm font-semibold text-ivory hover:bg-ivory/10">
+              Visit &amp; Contact
+            </Link>
+          </div>
         </div>
       </div>
     </div>

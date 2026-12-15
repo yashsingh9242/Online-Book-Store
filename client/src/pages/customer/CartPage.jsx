@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Trash2, Minus, Plus, ShoppingBag, Ticket, ArrowRight } from 'lucide-react';
+import { Trash2, Minus, Plus, ShoppingBag, Ticket, ArrowRight, Truck } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import EmptyState from '../../components/EmptyState';
 import { formatCurrency, resolveAssetUrl } from '../../utils/formatters';
@@ -29,11 +29,35 @@ export default function CartPage() {
     );
   }
 
+  const threshold = cart.freeShippingThreshold || 799;
+  const discountedSubtotal = Math.max(0, cart.subtotal - cart.discountAmount);
+  const progress = Math.min(100, Math.round((discountedSubtotal / threshold) * 100));
+  const remaining = Math.max(0, threshold - discountedSubtotal);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="border-b border-beige pb-5">
+      <div className="border-b border-beige pb-6">
         <p className="section-kicker">Online Bookstore</p>
-        <h1 className="mt-1 font-serif text-4xl font-bold text-navy">Shopping Bag</h1>
+        <h1 className="mt-1.5 font-serif text-4xl font-bold text-navy">Shopping Bag</h1>
+      </div>
+
+      {/* Free Shipping Progress */}
+      <div className="mt-6 rounded-2xl border border-beige bg-cream/65 p-4 sm:px-6">
+        <div className="flex items-center justify-between text-xs font-semibold text-navy">
+          <span className="inline-flex items-center gap-2">
+            <Truck className="h-4 w-4 text-sage" />
+            {remaining === 0
+              ? 'You unlocked complimentary delivery!'
+              : `Add ${formatCurrency(remaining)} more for complimentary delivery`}
+          </span>
+          <span>{progress}%</span>
+        </div>
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-beige">
+          <div
+            className="h-full rounded-full bg-sage transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -42,28 +66,28 @@ export default function CartPage() {
           {cart.items.map(({ book, quantity, lineTotal }) => (
             <div
               key={book._id}
-              className="card-surface flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
+              className="card-surface flex flex-col gap-4 p-5 transition-shadow hover:shadow-card sm:flex-row sm:items-center"
             >
-              <Link to={`/books/${book._id}`} className="shrink-0">
+              <Link to={`/books/${book._id}`} className="book-spine-frame shrink-0">
                 <img
                   src={resolveAssetUrl(book.coverImage)}
                   alt={book.title}
-                  className="h-28 w-20 rounded-sm object-cover shadow-sm"
+                  className="h-32 w-24 rounded-[4px] object-cover shadow-book"
                 />
               </Link>
 
               <div className="flex-1 min-w-0">
                 <Link
                   to={`/books/${book._id}`}
-                  className="font-serif text-xl font-semibold text-navy hover:text-terracotta"
+                  className="font-serif text-2xl font-bold text-navy hover:text-terracotta"
                 >
                   {book.title}
                 </Link>
-                <p className="text-xs text-slate">
+                <p className="mt-0.5 text-xs font-medium text-slate">
                   {book.author?.name} · ISBN {book.isbn}
                 </p>
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-sm font-bold text-navy">
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span className="text-base font-bold text-navy">
                     {formatCurrency(book.effectivePrice)}
                   </span>
                   {book.discountPercent > 0 && (
@@ -75,7 +99,7 @@ export default function CartPage() {
               </div>
 
               <div className="flex items-center justify-between gap-4 sm:justify-end">
-                <div className="flex items-center rounded-md border border-sand bg-cream/50">
+                <div className="flex items-center rounded-lg border border-sand bg-cream/60">
                   <button
                     type="button"
                     disabled={cartLoading || quantity <= 1}
@@ -84,7 +108,7 @@ export default function CartPage() {
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-9 text-center text-sm font-semibold text-navy">
+                  <span className="w-9 text-center text-sm font-bold text-navy">
                     {quantity}
                   </span>
                   <button
@@ -97,7 +121,7 @@ export default function CartPage() {
                   </button>
                 </div>
 
-                <div className="w-24 text-right font-semibold text-navy">
+                <div className="w-24 text-right text-base font-bold text-navy">
                   {formatCurrency(lineTotal)}
                 </div>
 
@@ -105,7 +129,7 @@ export default function CartPage() {
                   type="button"
                   disabled={cartLoading}
                   onClick={() => removeFromCart(book._id)}
-                  className="rounded-md p-2 text-slate hover:bg-rose-50 hover:text-terracotta"
+                  className="rounded-lg p-2 text-slate transition-colors hover:bg-rose-50 hover:text-terracotta"
                   title="Remove item"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -117,11 +141,11 @@ export default function CartPage() {
 
         {/* Summary */}
         <div className="lg:col-span-4">
-          <div className="card-surface space-y-5 p-6">
+          <div className="card-surface sticky top-28 space-y-5 p-6">
             <h2 className="font-serif text-2xl font-bold text-navy">Order Summary</h2>
 
             <form onSubmit={handleCouponSubmit} className="space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-navy">
+              <label className="flex items-center gap-1.5 text-xs font-bold text-navy">
                 <Ticket className="h-3.5 w-3.5 text-terracotta" /> Promo Code
               </label>
               <div className="flex gap-2">
@@ -137,7 +161,7 @@ export default function CartPage() {
                 </button>
               </div>
               {cart.couponCode && (
-                <div className="flex items-center justify-between text-xs text-sage">
+                <div className="flex items-center justify-between text-xs font-semibold text-sage">
                   <span>Applied: {cart.couponCode}</span>
                   <button
                     type="button"
@@ -156,26 +180,21 @@ export default function CartPage() {
             <div className="space-y-2.5 border-t border-beige pt-4 text-sm">
               <div className="flex justify-between text-slate">
                 <span>Subtotal</span>
-                <span className="font-medium text-navy">{formatCurrency(cart.subtotal)}</span>
+                <span className="font-semibold text-navy">{formatCurrency(cart.subtotal)}</span>
               </div>
               {cart.discountAmount > 0 && (
-                <div className="flex justify-between text-sage">
+                <div className="flex justify-between font-medium text-sage">
                   <span>Coupon Discount</span>
                   <span>-{formatCurrency(cart.discountAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-slate">
                 <span>Shipping</span>
-                <span className="font-medium text-navy">
+                <span className="font-semibold text-navy">
                   {cart.shippingFee === 0 ? 'FREE' : formatCurrency(cart.shippingFee)}
                 </span>
               </div>
-              {cart.shippingFee > 0 && (
-                <p className="text-xs text-slate">
-                  Add {formatCurrency(Math.max(0, (cart.freeShippingThreshold || 799) - (cart.subtotal - cart.discountAmount)))} more for complimentary shipping.
-                </p>
-              )}
-              <div className="flex justify-between border-t border-beige pt-3 text-base font-bold text-navy">
+              <div className="flex justify-between border-t border-beige pt-3 text-lg font-bold text-navy">
                 <span>Total</span>
                 <span>{formatCurrency(cart.totalAmount)}</span>
               </div>
@@ -184,7 +203,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={() => navigate('/checkout')}
-              className="btn-primary w-full"
+              className="btn-primary w-full py-3"
             >
               Proceed to Checkout <ArrowRight className="h-4 w-4" />
             </button>

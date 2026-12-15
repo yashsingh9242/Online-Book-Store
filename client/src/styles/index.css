@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-ivory text-charcoal font-sans selection:bg-navy selection:text-ivory;
   }
@@ -14,30 +18,46 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-navy-light disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-ivory shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-light hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-sand bg-cream px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:bg-beige disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-sand bg-cream px-5 py-2.5 text-sm font-semibold text-navy transition-all duration-200 hover:border-navy/40 hover:bg-beige disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-navy/25 bg-transparent px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-navy hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy/25 bg-white px-4 py-2 text-sm font-semibold text-navy transition-all duration-200 hover:border-navy hover:bg-cream/60 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-terracotta px-4 py-2 text-sm font-medium text-ivory transition-colors hover:bg-terracotta/90 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-terracotta px-4 py-2 text-sm font-semibold text-ivory transition-all duration-200 hover:bg-terracotta/90 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .input-field {
-    @apply w-full rounded-md border border-sand bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy;
+    @apply w-full rounded-lg border border-sand bg-white px-3.5 py-2.5 text-sm text-charcoal transition-colors placeholder:text-slate/60 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10;
   }
 
   .card-surface {
-    @apply rounded-lg border border-beige bg-white shadow-soft;
+    @apply rounded-xl border border-beige/90 bg-white shadow-soft;
   }
 
   .section-kicker {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-terracotta;
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta;
+  }
+
+  .book-spine-frame {
+    position: relative;
+  }
+  .book-spine-frame::before {
+    content: '';
+    position: absolute;
+    inset-y: 0;
+    left: 0;
+    width: 10px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,255,255,0.18) 45%, rgba(0,0,0,0.06) 100%);
+    pointer-events: none;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    z-index: 10;
   }
 }

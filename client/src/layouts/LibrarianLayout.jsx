@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   ArrowLeft,
+  BookOpen,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -31,25 +32,30 @@ export default function LibrarianLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const linkClass = ({ isActive }) =>
-    `flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+    `flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all ${
       isActive
-        ? 'bg-ivory text-navy font-semibold'
-        : 'text-ivory/80 hover:bg-navy-light hover:text-ivory'
+        ? 'bg-gold text-navy-dark font-bold shadow-sm'
+        : 'text-ivory/80 hover:bg-navy-light/70 hover:text-ivory'
     }`;
 
   return (
     <div className="flex min-h-screen bg-ivory">
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-navy text-ivory transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-navy-dark text-ivory transition-transform lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex items-center justify-between border-b border-ivory/10 px-5 py-4">
-          <div>
-            <span className="font-serif text-xl font-bold text-ivory">BookNest</span>
-            <span className="block text-[10px] uppercase tracking-[0.18em] text-sand">
-              Librarian Desk
-            </span>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-light text-gold ring-1 ring-gold/30">
+              <BookOpen className="h-4 w-4" />
+            </div>
+            <div>
+              <span className="font-serif text-xl font-bold leading-none text-ivory">BookNest</span>
+              <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-gold">
+                Librarian Desk
+              </span>
+            </div>
           </div>
           <button
             type="button"
@@ -78,12 +84,12 @@ export default function LibrarianLayout() {
           })}
         </nav>
 
-        <div className="border-t border-ivory/10 p-3 space-y-1.5">
+        <div className="border-t border-ivory/10 p-3 space-y-1">
           <Link
             to="/"
-            className="flex items-center gap-2 rounded-md px-3 py-2 text-xs text-ivory/80 hover:bg-navy-light"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-ivory/80 hover:bg-navy-light"
           >
-            <ArrowLeft className="h-4 w-4" /> Storefront
+            <ArrowLeft className="h-4 w-4" /> Back to Storefront
           </Link>
           <button
             type="button"
@@ -91,7 +97,7 @@ export default function LibrarianLayout() {
               logout();
               navigate('/login');
             }}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs text-rose-200 hover:bg-navy-light"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-rose-200 hover:bg-navy-light"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>
@@ -106,22 +112,22 @@ export default function LibrarianLayout() {
       )}
 
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="flex items-center justify-between border-b border-beige bg-white px-4 py-3 sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-beige bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-md border border-beige p-1.5 text-navy lg:hidden"
+              className="rounded-lg border border-beige p-1.5 text-navy lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="font-serif text-xl font-semibold text-navy">
+            <h1 className="font-serif text-2xl font-bold text-navy">
               Library Circulation &amp; Member Desk
             </h1>
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <span className="hidden text-slate sm:inline">{user?.name}</span>
-            <span className="rounded-full bg-cream px-2.5 py-1 font-semibold uppercase tracking-wider text-navy">
+            <span className="hidden font-medium text-slate sm:inline">{user?.name}</span>
+            <span className="rounded-full bg-navy px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold">
               {user?.role}
             </span>
           </div>
